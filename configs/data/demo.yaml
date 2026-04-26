@@ -1,0 +1,3 @@
+manifest_path: "examples/manifests/demo_manifest.jsonl"
+output_dir: "outputs/demo"
+

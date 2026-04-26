@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "i2v-mllm-attack"
+version = "0.1.0"
+description = "复现 I2V-MLLM 论文的跨模态图像到视频对抗攻击项目"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.3.0",
+  "torchvision>=0.18.0",
+  "transformers>=4.46.0",
+  "decord>=0.6.0",
+  "imageio>=2.36.0",
+  "imageio-ffmpeg>=0.5.1",
+  "pillow>=10.4.0",
+  "numpy>=1.26.0",
+  "PyYAML>=6.0.2",
+  "tqdm>=4.67.0",
+  "einops>=0.8.0",
+]
+
+[project.optional-dependencies]
+openai = [
+  "openai>=1.54.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

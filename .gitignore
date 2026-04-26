@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+outputs/
+artifacts/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.tmp
+*.swp
+

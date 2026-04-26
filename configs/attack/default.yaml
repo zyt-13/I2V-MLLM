@@ -1,0 +1,39 @@
+seed: 42
+device: "cuda"
+dtype: "float32"
+
+data:
+  image_size: 224
+  num_frames: 16
+  fps: 4
+  keyframe_ratio: 0.25
+
+captioner:
+  type: "rule"
+  openai_model: "gpt-4o-mini"
+  temperature: 0.0
+
+surrogate:
+  type: "blip2"
+  model_name: "Salesforce/blip2-opt-2.7b"
+  processor_name: "Salesforce/blip2-opt-2.7b"
+  torch_dtype: "float16"
+
+attack:
+  epsilon: 0.062745098
+  step_size: 0.007843137
+  num_steps: 10
+  random_start: true
+  clip_min: 0.0
+  clip_max: 1.0
+  weights:
+    intra_frame: 1.0
+    inter_frame: 1.0
+    projector_feature: 1.0
+    cross_modal: 1.0
+
+output:
+  save_clean_copy: true
+  save_metadata: true
+  save_adv_video: true
+
